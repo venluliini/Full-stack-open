@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant browser
+    participant server
+
+    Note right of browser: User writes a note and clicks "Save"
+
+    Note right of browser: JavaScript handles the form submit event
+
+    browser->>browser: event.preventDefault()
+    browser->>browser: Create note object\n{ content: "...", date: "YYYY-MM-DD" }
+
+    browser->>server: POST /exampleapp/new_note_spa (JSON)
+    activate server
+    Note left of server: Server saves the new note and returns the saved note as JSON
+    server-->>browser: 201 Created\n{ content: "...", date: "YYYY-MM-DD" }
+    deactivate server
+
+    Note right of browser: Callback function executes
+
+    browser->>browser: Add new note to local state
+    browser->>browser: Re-render notes list in the DOM
+
+    Note right of browser: Page is updated without reload
